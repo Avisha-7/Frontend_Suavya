@@ -187,7 +187,7 @@ export default function CategorySection({ category }: { category: Category }) {
 
   return (
     <>
-      <section className="py-6 px-4 md:px-8 bg-background">
+      <section className="py-6 px-4 md:px-8 bg-[#0D0C0A]">
         <div className="max-w-screen-xl mx-auto">
 
           {/* header — matches TileGrid style */}
