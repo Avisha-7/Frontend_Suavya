@@ -205,6 +205,8 @@ function InstallationCard({
           <img
             src={thumb.url}
             alt={installation.name}
+            loading="lazy"
+            decoding="async"
             className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ${
               hovered ? 'scale-105 opacity-90' : 'scale-100 opacity-100'
             }`}
