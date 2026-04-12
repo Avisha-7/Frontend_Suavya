@@ -73,6 +73,12 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    /* offset anchor jumps so sections land below the sticky header */
+    scroll-padding-top: 128px;
+  }
+
   * {
     @apply border-border;
   }
