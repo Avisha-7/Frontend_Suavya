@@ -1,15 +1,13 @@
 import { useState } from 'react';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
-import TileGrid from './components/TileGrid';
 import CategorySection from './components/CategorySection';
+import FeaturedCollection from './components/FeaturedCollection';
 import AboutPage from './components/AboutPage';
 import Footer from './components/Footer';
-import { useContent } from './hooks/useContent';
 import { useProducts } from './hooks/useProducts';
-import type { Section } from './types';
+import { useInstallations } from './hooks/useInstallations';
 
-// Desired display order for product categories
 const CATEGORY_ORDER = ['sofa', 'dining', 'centre', 'side', 'console', 'mirror', 'light', 'experimental'];
 
 function categoryRank(name: string) {
@@ -19,13 +17,12 @@ function categoryRank(name: string) {
 }
 
 export default function App() {
-  const { sections, loading: sectionsLoading } = useContent();
   const { categories, loading: productsLoading } = useProducts();
+  const { installations, loading: installationsLoading } = useInstallations();
   const [showAbout, setShowAbout] = useState(false);
 
-  const loading = sectionsLoading || productsLoading;
+  const loading = productsLoading || installationsLoading;
 
-  // Sort categories by predefined order
   const sortedCategories = [...categories].sort(
     (a, b) => categoryRank(a.name) - categoryRank(b.name)
   );
@@ -33,26 +30,8 @@ export default function App() {
   const categoryLinks = sortedCategories.map((cat) => ({ label: cat.name, slug: cat.slug }));
   const catalogueSlug = sortedCategories[0]?.slug;
 
-  // tile_grid sections: exclude Lighting, rename Chair & Lounge → Featured Collection,
-  // then sort so Designer Works comes before Featured Collection
-  const tileGridSections: Section[] = sections
-    .filter((s) => s.type === 'tile_grid' && !s.title?.toLowerCase().includes('lighting'))
-    .map((s) =>
-      s.title === 'Chair & Lounge'
-        ? { ...s, title: 'Featured Collection', label: 'IDAC · ACETech' }
-        : s
-    )
-    .sort((a, b) => {
-      // Designer Works first, Featured Collection second
-      const aIsDesigner = a.title?.toLowerCase().includes('designer');
-      const bIsDesigner = b.title?.toLowerCase().includes('designer');
-      if (aIsDesigner && !bIsDesigner) return -1;
-      if (!aIsDesigner && bIsDesigner) return 1;
-      return 0;
-    });
-
   return (
-    <div className="bg-background">
+    <div className="bg-[#0D0C0A]">
       <Header
         categories={categoryLinks}
         catalogueSlug={catalogueSlug}
@@ -78,6 +57,9 @@ export default function App() {
 
         {!loading && (
           <>
+            {/* ── spacer between hero and catalogue ── */}
+            <div className="h-10 md:h-16 bg-[#0D0C0A]" />
+
             {/* ── Product catalogue ── */}
             {sortedCategories.map((cat) => (
               <div key={cat.id} id={cat.slug} className="scroll-mt-20">
@@ -85,10 +67,8 @@ export default function App() {
               </div>
             ))}
 
-            {/* ── Designer Works, then Featured Collection ── */}
-            {tileGridSections.map((section) => (
-              <TileGrid key={section.id} section={section} />
-            ))}
+            {/* ── Featured Collection (from installations table) ── */}
+            <FeaturedCollection installations={installations} />
           </>
         )}
       </main>
