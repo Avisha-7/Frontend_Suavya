@@ -176,7 +176,7 @@ const Header = ({ categories = [], catalogueSlug, onAboutClick }: HeaderProps) =
               </a>
             );
           })}
-          <div className="ml-auto flex items-center gap-3">
+          <div className="ml-auto flex items-center gap-3 pr-4">
             <a
               href="https://www.instagram.com/suavyaa?igsh=eXp1NGdlaGNuaHRz"
               target="_blank"
