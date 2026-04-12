@@ -2,8 +2,8 @@ import { useState, useEffect, useRef } from 'react';
 import { Menu, X, Mail } from 'lucide-react';
 import logo from '@/assets/LOGO.png';
 
-const InstaIcon = () => (
-  <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+const InstaIcon = ({ className = 'w-6 h-6' }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
     <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
     <circle cx="12" cy="12" r="4"/>
     <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
@@ -128,8 +128,13 @@ const Header = ({ categories = [], catalogueSlug, onAboutClick }: HeaderProps) =
       }`}
     >
 
-      {/* ══ MOBILE layout — 3 stacked rows ══ */}
-      <div className="md:hidden flex flex-col items-center px-4 pb-2">
+      {/* ══ MOBILE layout ══ */}
+      <div className="md:hidden relative flex flex-col items-center px-4 pb-2">
+
+        {/* Burger — fixed to top-left corner of header */}
+        <div className="absolute top-2 left-4 z-10">
+          <CategoryDropdown />
+        </div>
 
         {/* Row 1 — logo + wordmark — collapses on scroll */}
         <div className={`w-full flex justify-center overflow-hidden transition-all duration-300 ${
@@ -145,7 +150,7 @@ const Header = ({ categories = [], catalogueSlug, onAboutClick }: HeaderProps) =
           </a>
         </div>
 
-        {/* Row 2 — nav links — always visible */}
+        {/* Row 2 — nav links */}
         <nav className={`flex items-center gap-8 ${scrolled ? 'pt-2' : ''}`} aria-label="Main navigation">
           {navLinks.map(({ label, href, action }) => {
             const isActive = isNavActive(href, action);
@@ -165,8 +170,8 @@ const Header = ({ categories = [], catalogueSlug, onAboutClick }: HeaderProps) =
           })}
         </nav>
 
-        {/* Row 3 — icons — always visible */}
-        <div className="flex items-center gap-6 pb-1 pt-1">
+        {/* Row 3 — smaller icons */}
+        <div className="flex items-center gap-5 pb-1 pt-1">
           <a
             href="https://www.instagram.com/suavyaa?igsh=eXp1NGdlaGNuaHRz"
             target="_blank"
@@ -174,16 +179,15 @@ const Header = ({ categories = [], catalogueSlug, onAboutClick }: HeaderProps) =
             aria-label="Suavya on Instagram"
             className="text-foreground hover:opacity-50 transition-opacity"
           >
-            <InstaIcon />
+            <InstaIcon className="w-4 h-4" />
           </a>
           <a
             href="mailto:thinksuavya@gmail.com"
             aria-label="Email Suavya"
             className="text-foreground hover:opacity-50 transition-opacity"
           >
-            <Mail className="w-6 h-6" />
+            <Mail className="w-4 h-4" />
           </a>
-          <CategoryDropdown />
         </div>
       </div>
 
