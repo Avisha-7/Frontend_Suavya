@@ -158,8 +158,8 @@ const Header = ({ categories = [], catalogueSlug, onAboutClick }: HeaderProps) =
           </a>
         </div>
 
-        {/* Row 2 — nav links + burger inline */}
-        <nav className={`flex items-center gap-6 ${scrolled ? 'pt-2' : ''}`} aria-label="Main navigation">
+        {/* Row 2 — nav + icons + burger, all inline */}
+        <div className={`flex items-center gap-5 ${scrolled ? 'pt-2 pb-2' : 'pb-2'}`}>
           {navLinks.map(({ label, href, action }) => {
             const isActive = isNavActive(href, action);
             return (
@@ -176,19 +176,6 @@ const Header = ({ categories = [], catalogueSlug, onAboutClick }: HeaderProps) =
               </a>
             );
           })}
-          {/* burger inline with nav */}
-          <button
-            onClick={() => setCategoryOpen((v) => !v)}
-            aria-label="Browse categories"
-            aria-expanded={categoryOpen}
-            className="text-foreground hover:opacity-60 transition-opacity pb-1"
-          >
-            {categoryOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </nav>
-
-        {/* Row 3 — smaller icons */}
-        <div className="flex items-center gap-5 pb-1 pt-1">
           <a
             href="https://www.instagram.com/suavyaa?igsh=eXp1NGdlaGNuaHRz"
             target="_blank"
@@ -205,6 +192,14 @@ const Header = ({ categories = [], catalogueSlug, onAboutClick }: HeaderProps) =
           >
             <Mail className="w-4 h-4" />
           </a>
+          <button
+            onClick={() => setCategoryOpen((v) => !v)}
+            aria-label="Browse categories"
+            aria-expanded={categoryOpen}
+            className="text-foreground hover:opacity-60 transition-opacity pb-1"
+          >
+            {categoryOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </div>
 
         {/* Full-width dropdown — opens within the screen */}
