@@ -8,7 +8,7 @@ import Footer from './components/Footer';
 import { useProducts } from './hooks/useProducts';
 import { useInstallations } from './hooks/useInstallations';
 
-const CATEGORY_ORDER = ['sofa', 'dining', 'centre', 'side', 'console', 'mirror', 'light', 'experimental'];
+const CATEGORY_ORDER = ['sofa', 'dining', 'coffee', 'side', 'console', 'mirror', 'light', 'experimental'];
 
 function categoryRank(name: string) {
   const lower = name.toLowerCase();
