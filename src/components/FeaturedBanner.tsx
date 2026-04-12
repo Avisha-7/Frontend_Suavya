@@ -9,7 +9,6 @@ const FeaturedBanner = () => {
             src={productSofa}
             alt="Featured sofa"
             className="w-full h-full object-cover"
-            loading="lazy"
             width={800}
             height={800}
           />

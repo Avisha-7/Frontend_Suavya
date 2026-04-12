@@ -160,7 +160,6 @@ function InstallationGallery({
                     src={img.url}
                     alt={`${installation.name} — ${i + 1}`}
                     className="w-full h-auto object-contain transition-all duration-500 group-hover:scale-[1.02] group-hover:opacity-90"
-                    loading="lazy"
                   />
                 </button>
               ))}
@@ -205,8 +204,6 @@ function InstallationCard({
           <img
             src={thumb.url}
             alt={installation.name}
-            loading="lazy"
-            decoding="async"
             className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ${
               hovered ? 'scale-105 opacity-90' : 'scale-100 opacity-100'
             }`}

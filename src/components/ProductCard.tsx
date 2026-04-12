@@ -13,7 +13,6 @@ const ProductCard = ({ image, name, designer, price }: ProductCardProps) => {
           src={image}
           alt={name}
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-          loading="lazy"
           width={800}
           height={800}
         />

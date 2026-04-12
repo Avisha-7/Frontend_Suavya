@@ -34,8 +34,6 @@ function ProductCard({
           <img
             src={primaryImg.url}
             alt={product.name}
-            loading="lazy"
-            decoding="async"
             className={`absolute inset-0 w-full h-full object-cover ${imgPos} transition-all duration-700 ${
               hovered && secondaryImg
                 ? 'opacity-0 scale-105'
@@ -47,8 +45,6 @@ function ProductCard({
           <img
             src={secondaryImg.url}
             alt={`${product.name} alternate`}
-            loading="lazy"
-            decoding="async"
             className={`absolute inset-0 w-full h-full object-cover ${imgPos} transition-all duration-700 ${
               hovered ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
             }`}
