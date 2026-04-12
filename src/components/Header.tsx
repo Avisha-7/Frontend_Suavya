@@ -129,20 +129,24 @@ const Header = ({ categories = [], catalogueSlug, onAboutClick }: HeaderProps) =
     >
 
       {/* ══ MOBILE layout — 3 stacked rows ══ */}
-      <div className="md:hidden flex flex-col items-center px-4 pt-3 pb-2 gap-2">
+      <div className="md:hidden flex flex-col items-center px-4 pb-2">
 
-        {/* Row 1 — logo + wordmark */}
-        <a
-          href="#home"
-          onClick={(e) => handleClick(e, '#home', 'scroll')}
-          className="flex items-center gap-3 hover:opacity-75 transition-opacity"
-        >
-          <img src={logo} alt="Suavya" className="h-10 w-auto" />
-          <span className="font-display text-xl tracking-[0.35em] uppercase">Suavya</span>
-        </a>
+        {/* Row 1 — logo + wordmark — collapses on scroll */}
+        <div className={`w-full flex justify-center overflow-hidden transition-all duration-300 ${
+          scrolled ? 'max-h-0 opacity-0' : 'max-h-20 opacity-100 pt-3 pb-2'
+        }`}>
+          <a
+            href="#home"
+            onClick={(e) => handleClick(e, '#home', 'scroll')}
+            className="flex items-center gap-3 hover:opacity-75 transition-opacity"
+          >
+            <img src={logo} alt="Suavya" className="h-10 w-auto" />
+            <span className="font-display text-xl tracking-[0.35em] uppercase">Suavya</span>
+          </a>
+        </div>
 
-        {/* Row 2 — nav links */}
-        <nav className="flex items-center gap-8" aria-label="Main navigation">
+        {/* Row 2 — nav links — always visible */}
+        <nav className={`flex items-center gap-8 ${scrolled ? 'pt-2' : ''}`} aria-label="Main navigation">
           {navLinks.map(({ label, href, action }) => {
             const isActive = isNavActive(href, action);
             return (
@@ -161,8 +165,8 @@ const Header = ({ categories = [], catalogueSlug, onAboutClick }: HeaderProps) =
           })}
         </nav>
 
-        {/* Row 3 — icons */}
-        <div className="flex items-center gap-6 pb-1">
+        {/* Row 3 — icons — always visible */}
+        <div className="flex items-center gap-6 pb-1 pt-1">
           <a
             href="https://www.instagram.com/suavyaa?igsh=eXp1NGdlaGNuaHRz"
             target="_blank"
