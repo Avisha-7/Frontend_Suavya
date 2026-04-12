@@ -203,7 +203,7 @@ export default function CategorySection({ category }: { category: Category }) {
             {hasMore && (
               <button
                 onClick={() => setShowAll(true)}
-                className="text-xs tracking-[0.2em] uppercase text-[#E5DFD5] border-b border-[#E5DFD5] pb-0.5 hover:text-[#8B7355] hover:border-[#8B7355] transition-colors duration-200 shrink-0 ml-4"
+                className="hidden md:block text-xs tracking-[0.2em] uppercase text-[#E5DFD5] border-b border-[#E5DFD5] pb-0.5 hover:text-[#8B7355] hover:border-[#8B7355] transition-colors duration-200 shrink-0 ml-4"
               >
                 View All
               </button>
