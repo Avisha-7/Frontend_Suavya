@@ -115,25 +115,27 @@ function InstallationGallery({
         }`}
       >
         {/* sticky header */}
-        <div className="sticky top-0 z-10 bg-[#0D0C0A]/95 backdrop-blur-sm border-b border-[#2C2A27] px-4 md:px-8 py-5 flex items-start justify-between gap-4">
-          <div>
-            <p className="text-[10px] tracking-[0.35em] uppercase text-[#8B7355] mb-1">
-              {installation.name_1} · {installation.location}
-            </p>
-            <h2 className="font-serif text-2xl md:text-3xl text-[#E5DFD5]">{installation.name}</h2>
-            {installation.description && (
-              <p className="text-sm font-light text-[#857F76] mt-2 max-w-xl leading-relaxed">
-                {installation.description}
+        <div className="sticky top-0 z-10 bg-[#0D0C0A]/95 backdrop-blur-sm border-b border-[#2C2A27] px-4 md:px-8 py-5">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="text-xs tracking-[0.35em] uppercase text-[#C4B8A8] mb-1">
+                {installation.name_1} · {installation.location}
               </p>
-            )}
+              <h2 className="font-serif text-2xl md:text-3xl text-[#E5DFD5]">{installation.name}</h2>
+            </div>
+            <button
+              onClick={handleClose}
+              aria-label="Close"
+              className="shrink-0 w-9 h-9 flex items-center justify-center text-[#E5DFD5] hover:opacity-60 transition-opacity mt-1"
+            >
+              <X size={20} strokeWidth={1.5} />
+            </button>
           </div>
-          <button
-            onClick={handleClose}
-            aria-label="Close"
-            className="shrink-0 w-9 h-9 flex items-center justify-center text-[#E5DFD5] hover:opacity-60 transition-opacity mt-1"
-          >
-            <X size={20} strokeWidth={1.5} />
-          </button>
+          {installation.description && (
+            <p className="text-base font-light text-[#C4B8A8] mt-3 leading-relaxed">
+              {installation.description}
+            </p>
+          )}
         </div>
 
         {/* image grid */}
@@ -147,7 +149,7 @@ function InstallationGallery({
               No images available
             </p>
           ) : (
-            <div className="columns-2 md:columns-3 gap-3 md:gap-4 space-y-3 md:space-y-4">
+            <div className="columns-2 md:columns-3 lg:columns-4 gap-3 md:gap-4 space-y-3 md:space-y-4">
               {galleryImages.map((img, i) => (
                 <button
                   key={img.id}
@@ -157,7 +159,7 @@ function InstallationGallery({
                   <img
                     src={img.url}
                     alt={`${installation.name} — ${i + 1}`}
-                    className="w-full object-cover transition-all duration-500 group-hover:scale-[1.02] group-hover:opacity-90"
+                    className="w-full h-auto object-contain transition-all duration-500 group-hover:scale-[1.02] group-hover:opacity-90"
                     loading="lazy"
                   />
                 </button>
@@ -198,7 +200,7 @@ function InstallationCard({
       onClick={onClick}
       aria-label={`View ${installation.name}`}
     >
-      <div className="relative aspect-[4/3] overflow-hidden">
+      <div className="relative aspect-square overflow-hidden">
         {thumb ? (
           <img
             src={thumb.url}
@@ -217,7 +219,7 @@ function InstallationCard({
           </span>
         </div>
       </div>
-      <div className="px-4 py-4">
+      <div className="px-4 py-3">
         <p className="text-[10px] tracking-[0.3em] uppercase text-[#8B7355] mb-1">
           {installation.name_1} · {installation.location}
         </p>
@@ -242,18 +244,15 @@ export default function FeaturedCollection({
       <section className="py-10 px-4 md:px-8 bg-[#0D0C0A]">
         <div className="max-w-screen-xl mx-auto">
 
-          <div className="mb-8 flex items-end justify-between">
+          <div className="mb-6 flex items-end justify-between">
             <div>
-              <p className="text-xs tracking-[0.3em] uppercase text-[#8B7355] mb-2 font-light">
-                {installations.map((i) => i.name_1).join(' · ')}
-              </p>
               <h2 className="font-serif text-3xl md:text-4xl text-[#E5DFD5]">
                 Featured Collection
               </h2>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
             {installations.map((inst) => (
               <InstallationCard
                 key={inst.id}

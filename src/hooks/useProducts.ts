@@ -21,6 +21,7 @@ export function useProducts() {
         const { data: prods, error: prodErr } = await supabaseProducts
           .from('products')
           .select('*')
+          .order('sort_order', { ascending: true, nullsFirst: false })
           .order('name', { ascending: true });
         if (prodErr) throw prodErr;
 
