@@ -176,6 +176,7 @@ const Header = ({ categories = [], catalogueSlug, onAboutClick }: HeaderProps) =
               </a>
             );
           })}
+          <div className="ml-auto flex items-center gap-2">
           <a
             href="https://www.instagram.com/suavyaa?igsh=eXp1NGdlaGNuaHRz"
             target="_blank"
@@ -192,6 +193,7 @@ const Header = ({ categories = [], catalogueSlug, onAboutClick }: HeaderProps) =
           >
             <Mail className="w-4 h-4" />
           </a>
+          </div>
           <button
             onClick={() => setCategoryOpen((v) => !v)}
             aria-label="Browse categories"
