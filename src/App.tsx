@@ -1,8 +1,10 @@
+import { useState } from 'react';
 import Header from './components/Header';
 import HeroSection from './components/HeroSection';
 import TileGrid from './components/TileGrid';
 import CategorySection from './components/CategorySection';
 import DesignersSection from './components/DesignersSection';
+import AboutPage from './components/AboutPage';
 import Footer from './components/Footer';
 import { useContent } from './hooks/useContent';
 import { useProducts } from './hooks/useProducts';
@@ -11,19 +13,24 @@ import type { Section } from './types';
 export default function App() {
   const { sections, loading: sectionsLoading } = useContent();
   const { categories, loading: productsLoading } = useProducts();
+  const [showAbout, setShowAbout] = useState(false);
 
   const loading = sectionsLoading || productsLoading;
 
   const categoryLinks = categories.map((cat) => ({ label: cat.name, slug: cat.slug }));
+  const catalogueSlug = categories[0]?.slug;
 
-  // Only tile_grid sections from the old DB (Featured Collection, Designer Works, etc.)
   const tileGridSections: Section[] = sections.filter(
     (s) => s.type === 'tile_grid' && !s.title?.toLowerCase().includes('lighting')
   );
 
   return (
     <div className="bg-background">
-      <Header categories={categoryLinks} />
+      <Header
+        categories={categoryLinks}
+        catalogueSlug={catalogueSlug}
+        onAboutClick={() => setShowAbout(true)}
+      />
 
       <div id="home">
         <HeroSection />
@@ -44,16 +51,12 @@ export default function App() {
 
         {!loading && (
           <>
-            {/* ── New product catalog (new DB) ── */}
-            <div className="bg-background">
-              <div className="max-w-screen-xl mx-auto px-6 md:px-12">
-                {categories.map((cat) => (
-                  <div key={cat.id} id={cat.slug} className="scroll-mt-20">
-                    <CategorySection category={cat} />
-                  </div>
-                ))}
+            {/* ── Product catalogue (new DB) ── */}
+            {categories.map((cat) => (
+              <div key={cat.id} id={cat.slug} className="scroll-mt-20">
+                <CategorySection category={cat} />
               </div>
-            </div>
+            ))}
 
             {/* ── Featured / curated tile_grid sections (old DB) ── */}
             {tileGridSections.map((section) => (
@@ -67,6 +70,8 @@ export default function App() {
       </main>
 
       <Footer />
+
+      {showAbout && <AboutPage onClose={() => setShowAbout(false)} />}
     </div>
   );
 }

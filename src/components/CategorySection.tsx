@@ -164,7 +164,7 @@ function CategoryAllModal({
   );
 }
 
-/* ── category block — used inside the shared catalog wrapper ── */
+/* ── category block ── */
 export default function CategorySection({ category }: { category: Category }) {
   const [activeProduct, setActiveProduct] = useState<Product | null>(null);
   const [showAll, setShowAll]             = useState(false);
@@ -175,45 +175,47 @@ export default function CategorySection({ category }: { category: Category }) {
 
   return (
     <>
-      <div className="py-8 md:py-10">
-        {/* header */}
-        <div className="mb-5 flex items-end justify-between">
-          <h2 className="font-serif text-2xl md:text-3xl text-[#E5DFD5]">
-            {category.name}
-          </h2>
+      <section className="py-8 px-6 md:px-12 bg-background">
+        <div className="max-w-screen-xl mx-auto">
+          {/* header */}
+          <div className="mb-5 flex items-end justify-between">
+            <h2 className="font-serif text-2xl md:text-3xl text-[#E5DFD5]">
+              {category.name}
+            </h2>
+            {hasMore && (
+              <button
+                onClick={() => setShowAll(true)}
+                className="text-xs tracking-[0.2em] uppercase text-[#E5DFD5] border-b border-[#E5DFD5] pb-0.5 hover:text-[#8B7355] hover:border-[#8B7355] transition-colors duration-200 shrink-0 ml-4"
+              >
+                View All
+              </button>
+            )}
+          </div>
+
+          {/* one-row preview */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+            {preview.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                onOpen={() => setActiveProduct(product)}
+              />
+            ))}
+          </div>
+
+          {/* mobile View All */}
           {hasMore && (
-            <button
-              onClick={() => setShowAll(true)}
-              className="text-xs tracking-[0.2em] uppercase text-[#E5DFD5] border-b border-[#E5DFD5] pb-0.5 hover:text-[#8B7355] hover:border-[#8B7355] transition-colors duration-200 shrink-0 ml-4"
-            >
-              View All
-            </button>
+            <div className="mt-5 text-center md:hidden">
+              <button
+                onClick={() => setShowAll(true)}
+                className="text-xs tracking-[0.2em] uppercase text-[#E5DFD5] border-b border-[#E5DFD5] pb-0.5 hover:text-[#8B7355] hover:border-[#8B7355] transition-colors duration-200"
+              >
+                View All
+              </button>
+            </div>
           )}
         </div>
-
-        {/* one-row preview */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
-          {preview.map((product) => (
-            <ProductCard
-              key={product.id}
-              product={product}
-              onOpen={() => setActiveProduct(product)}
-            />
-          ))}
-        </div>
-
-        {/* mobile View All */}
-        {hasMore && (
-          <div className="mt-5 text-center md:hidden">
-            <button
-              onClick={() => setShowAll(true)}
-              className="text-xs tracking-[0.2em] uppercase text-[#E5DFD5] border-b border-[#E5DFD5] pb-0.5 hover:text-[#8B7355] hover:border-[#8B7355] transition-colors duration-200"
-            >
-              View All
-            </button>
-          </div>
-        )}
-      </div>
+      </section>
 
       {showAll && (
         <CategoryAllModal

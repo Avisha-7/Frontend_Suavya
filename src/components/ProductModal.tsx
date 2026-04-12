@@ -68,7 +68,7 @@ export default function ProductModal({ product, onClose }: Props) {
         </button>
 
         {/* TOP — image gallery */}
-        <div className="relative flex-shrink-0 bg-[#1C1B18] overflow-hidden" style={{ aspectRatio: '4/3' }}>
+        <div className="relative flex-shrink-0 bg-[#1C1B18] overflow-hidden flex items-center justify-center" style={{ minHeight: '220px', maxHeight: '58vh' }}>
           {images.length > 0 ? (
             <>
               {images.map((img, i) => (
@@ -76,9 +76,10 @@ export default function ProductModal({ product, onClose }: Props) {
                   key={img.id}
                   src={img.url}
                   alt={`${product.name} view ${i + 1}`}
-                  className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
-                    i === idx ? 'opacity-100' : 'opacity-0'
+                  className={`w-full object-contain transition-opacity duration-500 ${
+                    i === idx ? 'opacity-100' : 'opacity-0 absolute inset-0 h-full'
                   }`}
+                  style={{ maxHeight: '58vh' }}
                 />
               ))}
 
