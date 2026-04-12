@@ -14,7 +14,8 @@ export function useProducts() {
         const { data: cats, error: catErr } = await supabaseProducts
           .from('categories')
           .select('*')
-          .order('id', { ascending: true });
+          .order('sort_order', { ascending: true, nullsFirst: false })
+          .order('name', { ascending: true });
         if (catErr) throw catErr;
 
         // 2 – products

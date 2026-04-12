@@ -8,14 +8,6 @@ import Footer from './components/Footer';
 import { useProducts } from './hooks/useProducts';
 import { useInstallations } from './hooks/useInstallations';
 
-const CATEGORY_ORDER = ['sofa', 'dining', 'coffee', 'side', 'console', 'mirror', 'light', 'experimental'];
-
-function categoryRank(name: string) {
-  const lower = name.toLowerCase();
-  const idx = CATEGORY_ORDER.findIndex((k) => lower.includes(k));
-  return idx === -1 ? 999 : idx;
-}
-
 export default function App() {
   const { categories, loading: productsLoading } = useProducts();
   const { installations, loading: installationsLoading } = useInstallations();
@@ -23,12 +15,8 @@ export default function App() {
 
   const loading = productsLoading || installationsLoading;
 
-  const sortedCategories = [...categories].sort(
-    (a, b) => categoryRank(a.name) - categoryRank(b.name)
-  );
-
-  const categoryLinks = sortedCategories.map((cat) => ({ label: cat.name, slug: cat.slug }));
-  const catalogueSlug = sortedCategories[0]?.slug;
+  const categoryLinks = categories.map((cat) => ({ label: cat.name, slug: cat.slug }));
+  const catalogueSlug = categories[0]?.slug;
 
   return (
     <div className="bg-[#0D0C0A]">
@@ -61,7 +49,7 @@ export default function App() {
             <div className="h-10 md:h-16 bg-[#0D0C0A]" />
 
             {/* ── Product catalogue ── */}
-            {sortedCategories.map((cat) => (
+            {categories.map((cat) => (
               <div key={cat.id} id={cat.slug} className="scroll-mt-20">
                 <CategorySection category={cat} />
               </div>
