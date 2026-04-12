@@ -21,7 +21,8 @@ const Header = ({ categories = [], catalogueSlug, onAboutClick }: HeaderProps) =
   const [categoryOpen, setCategoryOpen] = useState(false);
   const [scrolled,     setScrolled]     = useState(false);
   const [active,       setActive]       = useState('home');
-  const categoryRef                     = useRef<HTMLDivElement>(null);
+  const categoryRef        = useRef<HTMLDivElement>(null);   // desktop dropdown
+  const mobileContainerRef = useRef<HTMLDivElement>(null);   // mobile section
 
   const catalogueHref = catalogueSlug ? `#${catalogueSlug}` : '#catalogue';
 
@@ -49,7 +50,12 @@ const Header = ({ categories = [], catalogueSlug, onAboutClick }: HeaderProps) =
   }, [catalogueSlug]);
 
   useEffect(() => {
-    const h = (e: MouseEvent) => { if (categoryRef.current && !categoryRef.current.contains(e.target as Node)) setCategoryOpen(false); };
+    const h = (e: MouseEvent) => {
+      const target = e.target as Node;
+      if (categoryRef.current?.contains(target)) return;
+      if (mobileContainerRef.current?.contains(target)) return;
+      setCategoryOpen(false);
+    };
     document.addEventListener('mousedown', h);
     return () => document.removeEventListener('mousedown', h);
   }, []);
@@ -75,8 +81,38 @@ const Header = ({ categories = [], catalogueSlug, onAboutClick }: HeaderProps) =
     return active === id || (action === 'scroll' && catalogueSlug && id === catalogueSlug && active === catalogueSlug);
   };
 
-  /* ── shared category dropdown ── */
-  const CategoryDropdown = () => (
+  /* ── category list (shared between mobile panel and desktop dropdown) ── */
+  const CategoryList = () => (
+    <>
+      <p className="px-5 pt-4 pb-2 text-[10px] tracking-[0.3em] uppercase text-muted-foreground">Browse</p>
+      {categories.length > 0 ? (
+        categories.map(({ label, slug }, i) => {
+          const href = `#${slug}`;
+          return (
+            <a
+              key={slug}
+              href={href}
+              onClick={(e) => handleClick(e, href, 'scroll')}
+              className={`block px-5 py-3.5 text-xs tracking-[0.15em] uppercase text-foreground hover:bg-secondary transition-colors duration-150 ${
+                i < categories.length - 1 ? 'border-b border-border/40' : 'pb-4'
+              }`}
+            >
+              {label}
+            </a>
+          );
+        })
+      ) : (
+        [1, 2, 3].map((i) => (
+          <div key={i} className="px-5 py-3.5 border-b border-border/40 last:border-0">
+            <div className="h-2 w-32 bg-[#2C2A27] animate-pulse rounded" />
+          </div>
+        ))
+      )}
+    </>
+  );
+
+  /* ── desktop dropdown (right-aligned, anchored to button) ── */
+  const DesktopCategoryDropdown = () => (
     <div className="relative flex items-center" ref={categoryRef}>
       <button
         onClick={() => setCategoryOpen((v) => !v)}
@@ -91,30 +127,7 @@ const Header = ({ categories = [], catalogueSlug, onAboutClick }: HeaderProps) =
           categoryOpen ? 'opacity-100 scale-100 pointer-events-auto' : 'opacity-0 scale-95 pointer-events-none'
         }`}
       >
-        <p className="px-5 pt-4 pb-2 text-[10px] tracking-[0.3em] uppercase text-muted-foreground">Browse</p>
-        {categories.length > 0 ? (
-          categories.map(({ label, slug }, i) => {
-            const href = `#${slug}`;
-            return (
-              <a
-                key={slug}
-                href={href}
-                onClick={(e) => handleClick(e, href, 'scroll')}
-                className={`block px-5 py-3.5 text-xs tracking-[0.15em] uppercase text-foreground hover:bg-secondary transition-colors duration-150 ${
-                  i < categories.length - 1 ? 'border-b border-border/40' : 'pb-4'
-                }`}
-              >
-                {label}
-              </a>
-            );
-          })
-        ) : (
-          [1, 2, 3].map((i) => (
-            <div key={i} className="px-5 py-3.5 border-b border-border/40 last:border-0">
-              <div className="h-2 w-32 bg-[#2C2A27] animate-pulse rounded" />
-            </div>
-          ))
-        )}
+        <CategoryList />
       </div>
     </div>
   );
@@ -129,12 +142,7 @@ const Header = ({ categories = [], catalogueSlug, onAboutClick }: HeaderProps) =
     >
 
       {/* ══ MOBILE layout ══ */}
-      <div className="md:hidden relative flex flex-col items-center px-4 pb-2">
-
-        {/* Burger — fixed to top-left corner of header */}
-        <div className="absolute top-2 left-4 z-10">
-          <CategoryDropdown />
-        </div>
+      <div className="md:hidden relative flex flex-col items-center px-4 pb-2" ref={mobileContainerRef}>
 
         {/* Row 1 — logo + wordmark — collapses on scroll */}
         <div className={`w-full flex justify-center overflow-hidden transition-all duration-300 ${
@@ -150,8 +158,8 @@ const Header = ({ categories = [], catalogueSlug, onAboutClick }: HeaderProps) =
           </a>
         </div>
 
-        {/* Row 2 — nav links */}
-        <nav className={`flex items-center gap-8 ${scrolled ? 'pt-2' : ''}`} aria-label="Main navigation">
+        {/* Row 2 — nav links + burger inline */}
+        <nav className={`flex items-center gap-6 ${scrolled ? 'pt-2' : ''}`} aria-label="Main navigation">
           {navLinks.map(({ label, href, action }) => {
             const isActive = isNavActive(href, action);
             return (
@@ -168,6 +176,15 @@ const Header = ({ categories = [], catalogueSlug, onAboutClick }: HeaderProps) =
               </a>
             );
           })}
+          {/* burger inline with nav */}
+          <button
+            onClick={() => setCategoryOpen((v) => !v)}
+            aria-label="Browse categories"
+            aria-expanded={categoryOpen}
+            className="text-foreground hover:opacity-60 transition-opacity pb-1"
+          >
+            {categoryOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
         </nav>
 
         {/* Row 3 — smaller icons */}
@@ -188,6 +205,15 @@ const Header = ({ categories = [], catalogueSlug, onAboutClick }: HeaderProps) =
           >
             <Mail className="w-4 h-4" />
           </a>
+        </div>
+
+        {/* Full-width dropdown — opens within the screen */}
+        <div
+          className={`absolute top-full left-0 right-0 bg-background border-t border-border shadow-md transition-all duration-200 z-50 ${
+            categoryOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+          }`}
+        >
+          <CategoryList />
         </div>
       </div>
 
@@ -242,7 +268,7 @@ const Header = ({ categories = [], catalogueSlug, onAboutClick }: HeaderProps) =
           >
             <Mail className="w-6 h-6" />
           </a>
-          <CategoryDropdown />
+          <DesktopCategoryDropdown />
         </div>
       </div>
 
