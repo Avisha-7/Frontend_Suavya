@@ -20,7 +20,9 @@ export default function Footer() {
           <div>
             <h3 className="font-serif text-3xl tracking-[0.3em] uppercase mb-5">Suavya</h3>
             <p className="text-sm font-light leading-relaxed text-[#857F76] max-w-sm">
-              A curated collection of exceptional furniture and design objects, crafted for those who appreciate beauty and intention.
+              A curated universe of spaces, objects, and installations, crafted where form, emotion, and intention converge.
+              <br /><br />
+              Rooted in architecture and interiors, we shape spatial experiences that are as immersive as they are timeless.
             </p>
             <div className="flex gap-5 mt-6">
               <a
