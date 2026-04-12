@@ -176,32 +176,32 @@ const Header = ({ categories = [], catalogueSlug, onAboutClick }: HeaderProps) =
               </a>
             );
           })}
-          <div className="ml-auto flex items-center gap-2">
-          <a
-            href="https://www.instagram.com/suavyaa?igsh=eXp1NGdlaGNuaHRz"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Suavya on Instagram"
-            className="text-foreground hover:opacity-50 transition-opacity"
-          >
-            <InstaIcon className="w-4 h-4" />
-          </a>
-          <a
-            href="mailto:thinksuavya@gmail.com"
-            aria-label="Email Suavya"
-            className="text-foreground hover:opacity-50 transition-opacity"
-          >
-            <Mail className="w-4 h-4" />
-          </a>
+          <div className="ml-auto flex items-center gap-3">
+            <a
+              href="https://www.instagram.com/suavyaa?igsh=eXp1NGdlaGNuaHRz"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Suavya on Instagram"
+              className="text-foreground hover:opacity-50 transition-opacity"
+            >
+              <InstaIcon className="w-4 h-4" />
+            </a>
+            <a
+              href="mailto:thinksuavya@gmail.com"
+              aria-label="Email Suavya"
+              className="text-foreground hover:opacity-50 transition-opacity"
+            >
+              <Mail className="w-4 h-4" />
+            </a>
+            <button
+              onClick={() => setCategoryOpen((v) => !v)}
+              aria-label="Browse categories"
+              aria-expanded={categoryOpen}
+              className="text-foreground hover:opacity-60 transition-opacity"
+            >
+              {categoryOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            </button>
           </div>
-          <button
-            onClick={() => setCategoryOpen((v) => !v)}
-            aria-label="Browse categories"
-            aria-expanded={categoryOpen}
-            className="text-foreground hover:opacity-60 transition-opacity pb-1"
-          >
-            {categoryOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
         </div>
 
         {/* Full-width dropdown — opens within the screen */}
