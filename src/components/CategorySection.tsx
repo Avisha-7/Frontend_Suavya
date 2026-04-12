@@ -8,14 +8,18 @@ import ProductModal from './ProductModal';
 function ProductCard({
   product,
   onOpen,
+  imagePosition = 'center',
 }: {
   product: Product;
   onOpen: () => void;
+  imagePosition?: 'center' | 'top';
 }) {
   const [hovered, setHovered] = useState(false);
 
   const primaryImg   = product.images?.find((img) => img.is_primary) ?? product.images?.[0];
   const secondaryImg = product.images?.find((img) => !img.is_primary) ?? product.images?.[1];
+
+  const imgPos = imagePosition === 'top' ? 'object-top' : 'object-center';
 
   return (
     <button
@@ -30,7 +34,7 @@ function ProductCard({
           <img
             src={primaryImg.url}
             alt={product.name}
-            className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ${
+            className={`absolute inset-0 w-full h-full object-cover ${imgPos} transition-all duration-700 ${
               hovered && secondaryImg
                 ? 'opacity-0 scale-105'
                 : 'opacity-100 scale-100 group-hover:scale-105'
@@ -41,7 +45,7 @@ function ProductCard({
           <img
             src={secondaryImg.url}
             alt={`${product.name} alternate`}
-            className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ${
+            className={`absolute inset-0 w-full h-full object-cover ${imgPos} transition-all duration-700 ${
               hovered ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
             }`}
           />
@@ -62,7 +66,7 @@ function ProductCard({
         </div>
       </div>
       <div className="px-4 py-3">
-        <h3 className="text-sm font-light text-[#E5DFD5] tracking-wide">{product.name}</h3>
+        <h3 className="text-lg font-light text-[#E5DFD5] tracking-wide">{product.name}</h3>
       </div>
     </button>
   );
@@ -73,10 +77,12 @@ function CategoryAllModal({
   category,
   onClose,
   onSelectProduct,
+  imagePosition,
 }: {
   category: Category;
   onClose: () => void;
   onSelectProduct: (p: Product) => void;
+  imagePosition?: 'center' | 'top';
 }) {
   const [visible, setVisible] = useState(false);
   const products = category.products ?? [];
@@ -153,6 +159,7 @@ function CategoryAllModal({
               <ProductCard
                 key={product.id}
                 product={product}
+                imagePosition={imagePosition}
                 onOpen={() => { handleClose(); setTimeout(() => onSelectProduct(product), 310); }}
               />
             ))}
@@ -169,19 +176,30 @@ export default function CategorySection({ category }: { category: Category }) {
   const [activeProduct, setActiveProduct] = useState<Product | null>(null);
   const [showAll, setShowAll]             = useState(false);
 
-  const products     = category.products ?? [];
-  const preview      = products.slice(0, 4);
-  const hasMore      = products.length > 4;
+  const products  = category.products ?? [];
+  const preview   = products.slice(0, 4);
+  const hasMore   = products.length > 4;
+
+  // Crop from top for lights so the fixture is visible
+  const isLights = category.name.toLowerCase().includes('light') ||
+                   category.slug?.toLowerCase().includes('light');
+  const imagePosition: 'center' | 'top' = isLights ? 'top' : 'center';
 
   return (
     <>
-      <section className="py-8 px-6 md:px-12 bg-background">
+      <section className="py-6 px-4 md:px-8 bg-background">
         <div className="max-w-screen-xl mx-auto">
-          {/* header */}
-          <div className="mb-5 flex items-end justify-between">
-            <h2 className="font-serif text-2xl md:text-3xl text-[#E5DFD5]">
-              {category.name}
-            </h2>
+
+          {/* header — matches TileGrid style */}
+          <div className="mb-6 flex items-end justify-between">
+            <div>
+              <p className="text-xs tracking-[0.3em] uppercase text-[#8B7355] mb-2 font-light">
+                Catalogue
+              </p>
+              <h2 className="font-serif text-3xl md:text-4xl text-[#E5DFD5]">
+                {category.name}
+              </h2>
+            </div>
             {hasMore && (
               <button
                 onClick={() => setShowAll(true)}
@@ -198,6 +216,7 @@ export default function CategorySection({ category }: { category: Category }) {
               <ProductCard
                 key={product.id}
                 product={product}
+                imagePosition={imagePosition}
                 onOpen={() => setActiveProduct(product)}
               />
             ))}
@@ -222,6 +241,7 @@ export default function CategorySection({ category }: { category: Category }) {
           category={category}
           onClose={() => setShowAll(false)}
           onSelectProduct={(p) => { setShowAll(false); setActiveProduct(p); }}
+          imagePosition={imagePosition}
         />
       )}
 

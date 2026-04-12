@@ -77,12 +77,14 @@ export default function Footer() {
 
       </div>
 
-      <div className="max-w-screen-xl mx-auto mt-12 pt-8 border-t border-[#2C2A27] flex flex-col md:flex-row justify-between items-center gap-4">
+      <div className="max-w-screen-xl mx-auto mt-12 pt-8 border-t border-[#2C2A27] space-y-3">
         <p className="text-xs text-[#4A4540] tracking-wide">
-          &copy; {new Date().getFullYear()} Suavya. All rights reserved.
+          &copy; 2026 SUAVYA. All Rights Reserved.
         </p>
-        <p className="text-xs text-[#4A4540] tracking-[0.15em] uppercase">
-          Enquire at thinksuavya@gmail.com
+        <p className="text-xs text-[#4A4540] leading-relaxed max-w-2xl">
+          All content on this website is the property of SUAVYA and is protected under applicable
+          copyright laws. Any unauthorised use, reproduction, or distribution is prohibited without
+          prior written permission.
         </p>
       </div>
     </footer>

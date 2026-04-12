@@ -178,7 +178,7 @@ export default function TileGrid({ section }: Props) {
 
   return (
     <>
-      <section className="py-16 px-6 md:px-12 bg-[#0D0C0A]">
+      <section className="py-10 px-4 md:px-8 bg-[#0D0C0A]">
         <div className="max-w-screen-xl mx-auto">
           {/* header row */}
           <div className="mb-10 flex items-end justify-between">

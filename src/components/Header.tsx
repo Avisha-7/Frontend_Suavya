@@ -123,7 +123,7 @@ const Header = ({ categories = [], catalogueSlug, onAboutClick }: HeaderProps) =
                 href={href}
                 onClick={(e) => handleClick(e, href, action)}
                 className={`relative text-xs tracking-[0.2em] uppercase pb-1 group transition-opacity duration-200 ${
-                  isActive ? 'opacity-100' : 'opacity-45 hover:opacity-100'
+                  isActive ? 'opacity-100' : 'opacity-70 hover:opacity-100'
                 }`}
               >
                 {label}
@@ -213,7 +213,7 @@ const Header = ({ categories = [], catalogueSlug, onAboutClick }: HeaderProps) =
                 href={href}
                 onClick={(e) => handleClick(e, href, action)}
                 className={`w-full text-center text-xs tracking-[0.15em] uppercase py-4 border-b border-border/50 last:border-0 transition-all duration-200 ${
-                  isActive ? 'text-foreground' : 'text-foreground opacity-50 hover:opacity-100'
+                  isActive ? 'text-foreground' : 'text-foreground opacity-70 hover:opacity-100'
                 }`}
               >
                 {label}
