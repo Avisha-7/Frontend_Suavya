@@ -56,17 +56,6 @@ export default function AboutPage({ onClose }: Props) {
 
           {/* text — left */}
           <div className="order-2 lg:order-1">
-            <p className="text-xs tracking-[0.35em] uppercase text-[#8B7355] mb-6 font-light">
-              Designer
-            </p>
-
-            <h2 className="font-serif text-5xl md:text-6xl text-[#E5DFD5] leading-tight mb-2">
-              Bhavya
-            </h2>
-            <h2 className="font-serif text-5xl md:text-6xl text-[#E5DFD5] leading-tight mb-8">
-              &amp; Surochis
-            </h2>
-
             <p className="text-sm tracking-[0.12em] text-[#8B7355] uppercase mb-8 font-light">
               A Vision Rooted in the Future
             </p>
