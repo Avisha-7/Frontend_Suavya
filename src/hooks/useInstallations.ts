@@ -31,7 +31,7 @@ export function useInstallations() {
     async function fetchAll() {
       try {
         const [{ data: instData }, { data: imgData }] = await Promise.all([
-          supabaseProducts.from('installations').select('*').order('created_at', { ascending: true }),
+          supabaseProducts.from('installations').select('*').order('sort_order', { ascending: true, nullsFirst: false }).order('created_at', { ascending: true }),
           supabaseProducts.from('installation_images').select('*').order('sort_order', { ascending: true }),
         ]);
 
