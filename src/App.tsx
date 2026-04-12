@@ -53,12 +53,14 @@ export default function App() {
               </div>
             ))}
 
-            <FeaturedCollection installations={installations} />
+            <div id="featured">
+              <FeaturedCollection installations={installations} />
+            </div>
           </>
         )}
       </main>
 
-      <Footer />
+      <Footer catalogueSlug={catalogueSlug} onAboutClick={() => setShowAbout(true)} />
 
       {showAbout && <AboutPage onClose={() => setShowAbout(false)} />}
     </div>

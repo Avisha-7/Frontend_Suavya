@@ -8,7 +8,15 @@ const InstaIcon = () => (
   </svg>
 );
 
-export default function Footer() {
+interface FooterProps {
+  catalogueSlug?: string;
+  onAboutClick?: () => void;
+}
+
+export default function Footer({ catalogueSlug, onAboutClick }: FooterProps) {
+  const scrollTo = (id: string) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
   return (
     <footer className="bg-[#0D0C0A] text-[#E5DFD5] pt-16 pb-10 px-4 md:px-8 border-t border-[#2C2A27]">
       <div className="max-w-screen-xl mx-auto">
@@ -48,13 +56,32 @@ export default function Footer() {
           <div>
             <h4 className="text-sm tracking-[0.2em] uppercase mb-6 text-[#E5DFD5]">Explore</h4>
             <ul className="space-y-4">
-              {['Catalogue', 'Featured Collection', 'About'].map((item) => (
-                <li key={item}>
-                  <a href="#" className="text-sm font-light text-[#857F76] hover:text-[#E5DFD5] transition-colors duration-200">
-                    {item}
-                  </a>
-                </li>
-              ))}
+              <li>
+                <a
+                  href={`#${catalogueSlug ?? 'catalogue'}`}
+                  onClick={(e) => { e.preventDefault(); scrollTo(catalogueSlug ?? 'catalogue'); }}
+                  className="text-sm font-light text-[#857F76] hover:text-[#E5DFD5] transition-colors duration-200"
+                >
+                  Catalogue
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#featured"
+                  onClick={(e) => { e.preventDefault(); scrollTo('featured'); }}
+                  className="text-sm font-light text-[#857F76] hover:text-[#E5DFD5] transition-colors duration-200"
+                >
+                  Featured Collection
+                </a>
+              </li>
+              <li>
+                <button
+                  onClick={onAboutClick}
+                  className="text-sm font-light text-[#857F76] hover:text-[#E5DFD5] transition-colors duration-200"
+                >
+                  About
+                </button>
+              </li>
             </ul>
           </div>
 
