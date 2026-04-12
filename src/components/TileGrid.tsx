@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { X, ArrowLeft } from 'lucide-react';
-import type { Section, Tile } from '@/types';
+import type { Section, Tile } from '../types';
 
 /* ─────────────────────────────────────────────
    Tile card (shared by grid and modal)
@@ -12,7 +12,7 @@ function TileCard({ tile }: { tile: Tile }) {
   return (
     <a
       href={tile.link_url || '#'}
-      className="group block overflow-hidden bg-[#F2EDE8]"
+      className="group block overflow-hidden bg-[#1C1B18]"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
@@ -45,7 +45,7 @@ function TileCard({ tile }: { tile: Tile }) {
         <p className="text-xs font-light text-[#8B7355] tracking-[0.1em] uppercase mb-1">
           {tile.subtitle}
         </p>
-        <h3 className="text-sm font-light text-[#1A1A1A] tracking-wide">{tile.title}</h3>
+        <h3 className="text-sm font-light text-[#E5DFD5] tracking-wide">{tile.title}</h3>
       </div>
     </a>
   );
@@ -92,18 +92,18 @@ function AllProductsModal({
 
   return createPortal(
     <div
-      className={`fixed inset-0 z-[300] bg-[#FAFAF8] overflow-y-auto transition-opacity duration-300 ${
+      className={`fixed inset-0 z-[300] bg-[#0D0C0A] overflow-y-auto transition-opacity duration-300 ${
         visible ? 'opacity-100' : 'opacity-0'
       }`}
     >
       {/* ── sticky header ── */}
-      <div className="sticky top-0 z-10 bg-[#FAFAF8]/95 backdrop-blur-sm border-b border-[#E5E0D8]">
+      <div className="sticky top-0 z-10 bg-[#0D0C0A]/95 backdrop-blur-sm border-b border-[#2C2A27]">
         <div className="max-w-screen-xl mx-auto px-6 md:px-12 py-5 flex items-center justify-between gap-4">
           {/* back + title */}
           <div>
             <button
               onClick={handleClose}
-              className="flex items-center gap-2 font-body text-xs tracking-[0.2em] uppercase text-[#8B7355] hover:text-[#1A1A1A] transition-colors duration-200 mb-3"
+              className="flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#8B7355] hover:text-[#E5DFD5] transition-colors duration-200 mb-3"
             >
               <ArrowLeft size={13} strokeWidth={1.5} />
               Back
@@ -112,17 +112,17 @@ function AllProductsModal({
             <div className="flex items-baseline gap-4">
               <div>
                 {section.label && (
-                  <p className="font-body text-xs tracking-[0.3em] uppercase text-[#8B7355] mb-1 font-light">
+                  <p className="text-xs tracking-[0.3em] uppercase text-[#8B7355] mb-1 font-light">
                     {section.label}
                   </p>
                 )}
                 {section.title && (
-                  <h2 className="font-serif text-2xl md:text-3xl text-[#1A1A1A]">
+                  <h2 className="font-serif text-2xl md:text-3xl text-[#E5DFD5]">
                     {section.title}
                   </h2>
                 )}
               </div>
-              <span className="font-body text-xs text-[#8B7355] font-light self-end pb-0.5">
+              <span className="text-xs text-[#8B7355] font-light self-end pb-0.5">
                 {tiles.length} {tiles.length === 1 ? 'piece' : 'pieces'}
               </span>
             </div>
@@ -132,7 +132,7 @@ function AllProductsModal({
           <button
             onClick={handleClose}
             aria-label="Close"
-            className="shrink-0 w-9 h-9 flex items-center justify-center text-[#1A1A1A] hover:bg-[#F2EDE8] rounded-full transition-colors duration-200"
+            className="shrink-0 w-9 h-9 flex items-center justify-center text-[#E5DFD5] hover:bg-[#1C1B18] rounded-full transition-colors duration-200"
           >
             <X size={20} strokeWidth={1.5} />
           </button>
@@ -147,7 +147,7 @@ function AllProductsModal({
       >
         {tiles.length === 0 ? (
           <div className="py-32 text-center">
-            <p className="font-body text-xs tracking-[0.2em] uppercase text-[#8B7355]">
+            <p className="text-xs tracking-[0.2em] uppercase text-[#8B7355]">
               No pieces available
             </p>
           </div>
@@ -178,7 +178,7 @@ export default function TileGrid({ section }: Props) {
 
   return (
     <>
-      <section className="py-16 px-6 bg-[#FAFAF8]">
+      <section className="py-16 px-6 md:px-12 bg-[#0D0C0A]">
         <div className="max-w-screen-xl mx-auto">
           {/* header row */}
           <div className="mb-10 flex items-end justify-between">
@@ -189,7 +189,7 @@ export default function TileGrid({ section }: Props) {
                 </p>
               )}
               {section.title && (
-                <h2 className="font-serif text-3xl md:text-4xl text-[#1A1A1A]">
+                <h2 className="font-serif text-3xl md:text-4xl text-[#E5DFD5]">
                   {section.title}
                 </h2>
               )}
@@ -199,7 +199,7 @@ export default function TileGrid({ section }: Props) {
             {tiles.length > 0 && (
               <button
                 onClick={() => setShowAll(true)}
-                className="text-xs tracking-[0.2em] uppercase text-[#1A1A1A] border-b border-[#1A1A1A] pb-0.5 hover:text-[#8B7355] hover:border-[#8B7355] transition-colors duration-200"
+                className="text-xs tracking-[0.2em] uppercase text-[#E5DFD5] border-b border-[#E5DFD5] pb-0.5 hover:text-[#8B7355] hover:border-[#8B7355] transition-colors duration-200"
               >
                 View All
               </button>
@@ -216,7 +216,7 @@ export default function TileGrid({ section }: Props) {
           ) : (
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
               {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="aspect-square bg-[#F2EDE8] animate-pulse" />
+                <div key={i} className="aspect-square bg-[#1C1B18] animate-pulse" />
               ))}
             </div>
           )}
@@ -226,7 +226,7 @@ export default function TileGrid({ section }: Props) {
             <div className="mt-8 text-center md:hidden">
               <button
                 onClick={() => setShowAll(true)}
-                className="font-body text-xs tracking-[0.2em] uppercase text-[#1A1A1A] border-b border-[#1A1A1A] pb-0.5 hover:text-[#8B7355] hover:border-[#8B7355] transition-colors duration-200"
+                className="text-xs tracking-[0.2em] uppercase text-[#E5DFD5] border-b border-[#E5DFD5] pb-0.5 hover:text-[#8B7355] hover:border-[#8B7355] transition-colors duration-200"
               >
                 View All
               </button>

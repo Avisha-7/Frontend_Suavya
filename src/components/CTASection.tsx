@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import type { Section } from '@/types';
+import type { Section } from '../types';
 
 interface Props {
   section: Section;

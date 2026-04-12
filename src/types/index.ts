@@ -28,3 +28,38 @@ export interface Tile {
   is_active: boolean;
   created_at: string;
 }
+
+// ── Product catalog (new DB: zmbupoomytmktbgqogpk) ────────────────
+
+export interface Category {
+  id: string;
+  name: string;
+  slug: string;
+  description: string | null;
+  cover_image_url: string | null;
+  created_at: string;
+  products?: Product[];
+}
+
+export interface Product {
+  id: string;
+  category_id: string;
+  name: string;
+  slug: string;
+  description: string | null;
+  dimensions: string | null;
+  price: number | null;
+  is_featured: boolean;
+  created_at: string;
+  images?: ProductImage[];
+}
+
+export interface ProductImage {
+  id: string;
+  product_id: string;
+  url: string;
+  sort_order: number;
+  slug_suffix: string | null;
+  is_primary: boolean;
+  created_at: string;
+}

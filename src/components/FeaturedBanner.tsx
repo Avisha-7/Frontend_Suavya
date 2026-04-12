@@ -1,4 +1,4 @@
-import productSofa from "@/assets/product-sofa-1.jpg";
+import productSofa from '@/assets/product-sofa-1.jpg';
 
 const FeaturedBanner = () => {
   return (

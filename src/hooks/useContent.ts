@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { supabase } from '@/lib/supabase';
-import type { Section, Tile } from '@/types';
+import { supabase } from '../lib/supabase';
+import type { Section, Tile } from '../types';
 
 export function useContent() {
   const [sections, setSections] = useState<Section[]>([]);

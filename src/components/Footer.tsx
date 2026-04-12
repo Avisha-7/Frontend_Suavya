@@ -1,58 +1,62 @@
-const Footer = () => {
+import { Mail } from 'lucide-react';
+
+export default function Footer() {
   return (
-    <footer className="bg-foreground text-primary-foreground">
-      <div className="px-6 md:px-12 lg:px-24 py-16 md:py-24">
-        <div className="grid md:grid-cols-4 gap-12">
-          <div>
-            <h3 className="font-display text-xl tracking-luxury uppercase mb-6">Suavya</h3>
-            <p className="font-body text-xs leading-relaxed opacity-70">
-              A curated gallery of contemporary design, furniture, and objects in New York City.
-            </p>
-          </div>
-          <div>
-            <h4 className="font-body text-xs tracking-luxury uppercase mb-6">Shop</h4>
-            <ul className="space-y-3">
-              {["Furniture", "Lighting", "Objects", "Art"].map((item) => (
-                <li key={item}>
-                  <a href="#" className="font-body text-xs opacity-70 hover:opacity-100 transition-opacity">
-                    {item}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-body text-xs tracking-luxury uppercase mb-6">Info</h4>
-            <ul className="space-y-3">
-              {["About", "Designers", "Press", "Interiors"].map((item) => (
-                <li key={item}>
-                  <a href="#" className="font-body text-xs opacity-70 hover:opacity-100 transition-opacity">
-                    {item}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-body text-xs tracking-luxury uppercase mb-6">Contact</h4>
-            <p className="font-body text-xs opacity-70 leading-relaxed">
-              info@suavya.com<br />
-              By Appointment Only<br />
-              New York, NY
-            </p>
-            <div className="flex gap-4 mt-6">
-              <a href="#" className="font-body text-xs opacity-70 hover:opacity-100 transition-opacity">Instagram</a>
-            </div>
-          </div>
-        </div>
-        <div className="border-t border-primary-foreground/20 mt-16 pt-8">
-          <p className="font-body text-xs opacity-50 text-center">
-            © 2026 Suavya. All rights reserved.
+    <footer className="bg-[#1A1A1A] text-[#FAFAF8] py-16 px-6">
+      <div className="max-w-screen-xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
+        <div>
+          <h3 className="font-serif text-2xl tracking-[0.3em] uppercase mb-4">Gallery</h3>
+          <p className="text-sm font-light leading-relaxed text-[#A89F93]">
+            A curated gallery of exceptional design objects, furniture, and fine art.
           </p>
+          <p className="text-sm font-light text-[#A89F93] mt-2">Open by appointment only.</p>
+          <div className="flex gap-4 mt-6">
+            <a href="#" className="text-[#A89F93] hover:text-[#FAFAF8] transition-colors duration-200">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <circle cx="12" cy="12" r="4"/>
+                <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
+              </svg>
+            </a>
+            <a href="#" className="text-[#A89F93] hover:text-[#FAFAF8] transition-colors duration-200">
+              <Mail size={18} />
+            </a>
+          </div>
         </div>
+
+        <div>
+          <h4 className="text-xs tracking-[0.2em] uppercase mb-5 text-[#FAFAF8]">Explore</h4>
+          <ul className="space-y-3">
+            {['Shop All', 'New Arrivals', 'Designers', 'Collections', 'Trade Program'].map((item) => (
+              <li key={item}>
+                <a href="#" className="text-sm font-light text-[#A89F93] hover:text-[#FAFAF8] transition-colors duration-200">
+                  {item}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="text-xs tracking-[0.2em] uppercase mb-5 text-[#FAFAF8]">Information</h4>
+          <ul className="space-y-3">
+            {['About Us', 'Contact', 'Shipping & Returns', 'Privacy Policy', 'Terms of Service'].map((item) => (
+              <li key={item}>
+                <a href="#" className="text-sm font-light text-[#A89F93] hover:text-[#FAFAF8] transition-colors duration-200">
+                  {item}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className="max-w-screen-xl mx-auto mt-12 pt-8 border-t border-[#2E2E2E] flex flex-col md:flex-row justify-between items-center gap-4">
+        <p className="text-xs text-[#6B6560] tracking-wide">
+          &copy; {new Date().getFullYear()} Gallery. All rights reserved.
+        </p>
+        <p className="text-xs text-[#6B6560]">New York, NY</p>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}
